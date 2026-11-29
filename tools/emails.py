@@ -17,7 +17,7 @@ IMG = f"{SITE}/assets/email"
 
 INDIGO, INK, SAND, LAV, MUTED, LINE, MARI, OK = "#3730B8", "#15132A", "#F6F1E7", "#C9C3E8", "#55526B", "#E3DDD0", "#FFB21E", "#1C7A45"
 SANS = "Inter,'Helvetica Neue',Helvetica,Arial,sans-serif"
-HEAD = "'Bricolage Grotesque',Inter,'Helvetica Neue',Helvetica,Arial,sans-serif"
+HEAD = "'Ganor Sora',Inter,'Helvetica Neue',Helvetica,Arial,sans-serif"
 
 # ---------- building blocks ----------
 
@@ -35,7 +35,8 @@ def shell(title, preheader, header, body, footer):
 <title>{title}</title>
 <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
 <style>
-@font-face {{ font-family: 'Bricolage Grotesque'; font-weight: 200 800; src: url({SITE}/assets/fonts/bricolage-grotesque-latin.woff2) format('woff2'); }}
+@font-face {{ font-family: 'Ganor Sora'; font-weight: 800; src: url({SITE}/assets/fonts/ganor-sora-extrabold.woff2) format('woff2'); }}
+@font-face {{ font-family: 'Ganor Sora'; font-weight: 700; src: url({SITE}/assets/fonts/ganor-sora-bold.woff2) format('woff2'); }}
 @font-face {{ font-family: 'Inter'; font-weight: 100 900; src: url({SITE}/assets/fonts/inter-latin.woff2) format('woff2'); }}
 body {{ margin: 0; padding: 0; width: 100% !important; background: {SAND}; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }}
 table {{ border-collapse: collapse; mso-table-lspace: 0; mso-table-rspace: 0; }}
@@ -83,10 +84,10 @@ def header_bar():
 
 def logo(animated=True):
     if animated:
-        # GIF has 7px of room around the logo for the turning symbol; pull it back so the logo lines up.
-        # Its first frame is the finished logo, which is all Outlook on desktop shows.
-        return f'<a href="{SITE}" style="text-decoration:none;"><img src="{IMG}/logo-white-animated.gif" width="155" height="40" alt="Ganor" style="width:155px;height:40px;margin:-7px 0 -7px -7px;"></a>'
-    return f'<a href="{SITE}" style="text-decoration:none;"><img src="{IMG}/logo-white.png" width="140" height="26" alt="Ganor" style="width:140px;height:26px;"></a>'
+        # GIF has 7px of room around the logo; pull it back so the logo lines up.
+        # Its first frame is the finished logo, which is all Outlook on desktop shows; then the G reveal plays once.
+        return f'<a href="{SITE}" style="text-decoration:none;"><img src="{IMG}/logo-white-animated.gif" width="145" height="40" alt="Ganor" style="width:145px;height:40px;margin:-7px 0 -7px -7px;"></a>'
+    return f'<a href="{SITE}" style="text-decoration:none;"><img src="{IMG}/logo-white.png" width="131" height="26" alt="Ganor" style="width:131px;height:26px;"></a>'
 
 
 def header_hero(kicker, title, text, cta, href, animated=True):

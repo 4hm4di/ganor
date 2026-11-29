@@ -47,12 +47,12 @@ CARDS = [
 CSS = """
 html,body{margin:0}
 body{width:1200px;height:630px;overflow:hidden;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
-.c{position:relative;width:1200px;height:630px;box-sizing:border-box;background:#3730B8 url(../assets/img/pattern-indigo.svg);background-size:96px 192px;color:#fff;overflow:hidden}
+.c{position:relative;width:1200px;height:630px;box-sizing:border-box;background:#3730B8 url(../assets/img/pattern-indigo.svg);background-size:384px 384px;color:#fff;overflow:hidden}
 .fade{position:absolute;inset:0;background:linear-gradient(90deg,#3730B8 0%,#3730B8 46%,rgba(55,48,184,.6) 72%,rgba(55,48,184,.15) 100%)}
 .in{position:relative;height:100%;box-sizing:border-box;padding:64px 72px;display:flex;flex-direction:column}
 .lock{height:50px;width:auto;color:#fff;align-self:flex-start}
 .k{margin:auto 0 14px;font:600 20px/1 Inter;letter-spacing:3px;text-transform:uppercase;color:#C9C3E8}
-h1{margin:0;font:800 104px/.98 'Bricolage Grotesque';font-variation-settings:'opsz' 48;letter-spacing:-.012em}
+h1{margin:0;font:800 96px/1.02 'Ganor Sora';letter-spacing:-.015em}
 p.s{margin:18px 0 0;max-width:640px;font:500 26px/1.35 Inter;color:rgba(255,255,255,.88)}
 .foot{margin-top:30px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 14px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);font:600 20px/1 Inter}

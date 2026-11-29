@@ -13,7 +13,7 @@ src/                 Page sources (edit these)
   404.html
   partials/          head, header, footer
 assets/
-  css/fonts.css      Self-hosted brand fonts (Bricolage Grotesque, Inter)
+  css/fonts.css      Self-hosted brand fonts (Ganor Sora, Inter)
   css/tokens.css     Brand tokens (colour, type, radius, motion)
   fonts/             Font files and their OFL licences
   css/site.css       Site styles

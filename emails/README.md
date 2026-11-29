@@ -19,7 +19,7 @@ python3 tools/emails.py
 
 - Table layout with inline styles, 600px wide. On phones the columns stack.
 - Images are PNGs from `https://ganor.ng/assets/email/` (made by `tools/email_assets.py`). They only show once the site is live on ganor.ng.
-- Fonts are Bricolage Grotesque and Inter. Apple Mail and iOS load them; Gmail and Outlook fall back to Helvetica or Arial.
+- Fonts are Ganor Sora (headings) and Inter (text). Apple Mail and iOS load them; Gmail and Outlook fall back to Helvetica or Arial.
 
 ## Merge tags
 

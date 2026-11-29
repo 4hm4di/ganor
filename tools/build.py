@@ -25,8 +25,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 
 
+_SVG_COUNT = [0]
+
+
 def inline_svg(path: str, cls: str = "") -> str:
     text = (ROOT / path).read_text()
+    # Animated brand SVGs carry mask ids; give each inlined copy its own so two on one page never clash.
+    ids = re.findall(r'\sid="([^"]+)"', text)
+    if ids:
+        _SVG_COUNT[0] += 1
+        for i in ids:
+            new = f"{i}-{_SVG_COUNT[0]}"
+            text = text.replace(f'id="{i}"', f'id="{new}"').replace(f"url(#{i})", f"url(#{new})").replace(f'href="#{i}"', f'href="#{new}"')
     text = re.sub(r"<\?xml[^>]*>", "", text).strip()
     text = re.sub(r"<title>.*?</title>", "", text, flags=re.S)
     attrs = ' aria-hidden="true" focusable="false"'
@@ -66,18 +76,8 @@ def qr_svg(data: str) -> str:
 
 
 def pattern_tile() -> None:
-    """Symbol pattern for Indigo grounds: a regular grid, every other row pointing south."""
-    src = (ROOT / "assets/brand/ganor-symbol-small-currentcolor.svg").read_text()
-    d = re.search(r'\sd="([^"]+)"', src).group(1)
-    s = 0.4  # 120 -> 48 px
-    tile = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="192" viewBox="0 0 96 192">'
-        f'<g fill="#433CC9" fill-rule="evenodd">'
-        f'<path transform="translate(24 24) scale({s})" d="{d}"/>'
-        f'<path transform="translate(72 168) rotate(180) scale({s})" d="{d}"/>'
-        "</g></svg>"
-    )
-    (ROOT / "assets/img/pattern-indigo.svg").write_text(tile)
+    """The Routes pattern tile (assets/img/pattern-indigo.svg) is a static file from the brand pack. Nothing to build."""
+    return None
 
 
 def expand(text: str) -> str:
