@@ -10,7 +10,7 @@ import re
 
 SITE = "https://ganor.ng"
 # Bump when the share images change, so WhatsApp, Facebook and X fetch the new ones.
-OG_VERSION = "5"
+OG_VERSION = "6"
 NAME = "Ganor"
 LOCALE = "en_NG"
 X_HANDLE = "@ganorng"
