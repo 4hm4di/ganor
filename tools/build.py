@@ -76,7 +76,7 @@ def qr_svg(data: str) -> str:
 
 
 def pattern_tile() -> None:
-    """The pattern tiles are static files: Routes Lanes (assets/img/pattern-lanes.svg) is the primary one, Routes (pattern-indigo.svg) the original. Nothing to build."""
+    """The pattern tiles are static files: Routes Lanes (assets/img/pattern-lanes.svg, shown at 460.8 px, 1.2x Routes) is the default; Routes (pattern-indigo.svg, 384 px) the original. Nothing to build."""
     return None
 
 
