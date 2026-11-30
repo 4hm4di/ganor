@@ -47,7 +47,7 @@ CARDS = [
 CSS = """
 html,body{margin:0}
 body{width:1200px;height:630px;overflow:hidden;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
-.c{position:relative;width:1200px;height:630px;box-sizing:border-box;background:#3730B8 url(../assets/img/pattern-indigo.svg);background-size:384px 384px;color:#fff;overflow:hidden}
+.c{position:relative;width:1200px;height:630px;box-sizing:border-box;background:#3730B8 url(../assets/img/pattern-lanes.svg);background-size:384px 384px;color:#fff;overflow:hidden}
 .fade{position:absolute;inset:0;background:linear-gradient(90deg,#3730B8 0%,#3730B8 46%,rgba(55,48,184,.6) 72%,rgba(55,48,184,.15) 100%)}
 .in{position:relative;height:100%;box-sizing:border-box;padding:64px 72px;display:flex;flex-direction:column}
 .lock{height:50px;width:auto;color:#fff;align-self:flex-start}
