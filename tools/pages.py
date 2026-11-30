@@ -182,21 +182,8 @@ page("docs", "Docs", "How Ganor works for hosts, gate teams and guests: accounts
       <h3>When to contact Ganor</h3>
       <p>Message us if you paid but your ticket didn’t appear, if you were charged twice, or if you can’t reach the host about a cancelled event. See the <a href="refunds.html">refund policy</a>.</p>"""),
  ("halal", "Halal-friendly events", "halal", """
-      <p>Hosts can mark an event <b>Halal-friendly</b> so guests who care about it can find it with the Halal-friendly filter. Say in your event details what applies. The label can mean:</p>
-      <h3>How the event is run</h3>
-      <ul>
-        <li>Halal food and drinks only, and no alcohol.</li>
-        <li>Prayer times kept in the programme, with a place to pray.</li>
-        <li>A modest dress code, or separate seating for men and women.</li>
-      </ul>
-      <h3>What the event is about</h3>
-      <ul>
-        <li>Islamic finance and non-interest banking.</li>
-        <li>Halal investment, savings, takaful and zakat.</li>
-        <li>Halal products, trade and certification, such as halal expos and Muslim business fairs.</li>
-        <li>Islamic lectures, Eid fests and community gatherings.</li>
-      </ul>
-      <div class="callout"><b>This is the host’s description.</b> Ganor doesn’t certify events as halal. If an event isn’t what the host said, tell us and we’ll look into it. Using the label falsely counts as a misleading event under our <a href="terms.html#not-allowed">terms</a>.</div>"""),
+      <p>Hosts can mark an event <b>Halal-friendly</b> so guests can find it with the Halal-friendly filter. Say in your event details what’s included, so guests know exactly what to expect.</p>
+      <div class="callout"><b>This is the host’s description.</b> Ganor doesn’t certify events. If an event isn’t what the host said, tell us and we’ll look into it. Using the label falsely counts as a misleading event under our <a href="terms.html#not-allowed">terms</a>.</div>"""),
   ("help", "Get help", "support", f"""
       <p>We answer on WhatsApp first.</p>
       {CONTACT}"""),
