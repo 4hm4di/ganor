@@ -132,7 +132,7 @@ page("docs", "Docs", "How Ganor works for hosts, gate teams and guests: accounts
       <p>Every event gets one link, like <b>app.ganor.ng/e/your-event</b>. Post it on WhatsApp, your status, Instagram or anywhere else. The link shows a clean preview with your banner, date and venue, and your event page has buttons to share it on WhatsApp, X, Facebook and LinkedIn.</p>
       <p>Guests who open the link can RSVP or buy straight away. They don’t need an account or an app.</p>"""),
  ("fees", "Fees and payouts", "percent", """
-      <p>Free events on the Free plan cost nothing. On paid tickets, the Ganor fee is <b>6% of the ticket price + ₦100 per ticket</b>. Card and bank transfer charges are included in that fee. There is no setup fee and no monthly fee. Larger free events use a <a href="#rsvp">plan</a> instead.</p>
+      <p>Free events on the Free plan cost nothing. On paid tickets, the Ganor fee is <b>6% of the ticket price + ₦100 per ticket</b>. That fee includes the payment gateway: card, bank transfer and USSD charges through Paystack are not added on top. There is no setup fee and no monthly fee. Larger free events use a <a href="#rsvp">plan</a> instead.</p>
       <h3>Who pays the fee</h3>
       <p>You choose, per event:</p>
       <ul>
@@ -231,7 +231,7 @@ page("terms", "Terms of use", "The terms for using Ganor as a host, a gate team 
         <li>The host and venue decide who is let in and the rules on the day.</li>
       </ul>"""),
  ("fees", "Fees and payments", "percent", """
-      <p><b>Paid tickets:</b> the Ganor fee is 6% of the ticket price + ₦100 per ticket, with card and transfer charges included. Paid tickets cost at least ₦1,000. The host chooses whether the buyer pays the fee at checkout or the host absorbs it.</p>
+      <p><b>Paid tickets:</b> the Ganor fee is 6% of the ticket price + ₦100 per ticket. That fee includes the payment gateway (card, bank transfer and USSD charges through Paystack). Paid tickets cost at least ₦1,000. The host chooses whether the buyer pays the fee at checkout or the host absorbs it.</p>
       <p><b>Free RSVP events:</b> the Free plan costs nothing and allows up to 30 guests, for one event at a time and up to 2 events a calendar month. Hosts pay for plans by bank transfer, confirmed by Ganor before the event is published. Larger free events use a paid plan (Basic, Standard, Pro or Premium), priced per event and shown before you choose. A plan is paid before the event is published and covers that one event only. Plan fees aren’t refundable once the event is published, except where the law requires.</p>
       <p>We may change our fees. Changes never apply to tickets or plans already paid for, and we’ll tell hosts before they take effect.</p>
       <p>Payments are processed by our licensed payment partners. We don’t store card details. Each ticket payment is split at checkout by our payment partner: the host’s share (the ticket price, minus the Ganor fee where the host absorbs it) settles directly to the host’s verified bank account, and the Ganor fee goes to Ganor. Ganor doesn’t hold ticket money for hosts or guests.</p>"""),

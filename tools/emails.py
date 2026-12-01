@@ -370,7 +370,7 @@ def newsletter():
     <td class="stack" valign="top" style="font-family:{SANS};">
       <p style="margin:0;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:{LAV};">For hosts</p>
       <h2 style="margin:10px 0 0;font-family:{HEAD};font-size:28px;line-height:32px;font-weight:800;color:#FFFFFF;">Hosting something?</h2>
-      <p style="margin:10px 0 0;font-size:15px;line-height:24px;color:#E9E6F7;">One link to share, tickets on WhatsApp, every gate opens with a scan. Free events cost nothing; paid tickets are 6% + ₦100 each.</p>
+      <p style="margin:10px 0 0;font-size:15px;line-height:24px;color:#E9E6F7;">One link to share, tickets on WhatsApp, every gate opens with a scan. Free events cost nothing; paid tickets are 6% + ₦100 each, payment gateway included.</p>
     </td>
     <td class="stack stack-gap left-sm" valign="bottom" align="right" width="190" style="padding-left:16px;">{button("Host your event", SITE + "/#join", fill="#FFFFFF", text=INDIGO)}</td>
   </tr></table>
