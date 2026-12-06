@@ -1,0 +1,21 @@
+Hi {{first_name}}, welcome to Ganor.
+
+Your host account is ready. You can publish your first event in a few minutes:
+
+1. Finish your profile: add your name, logo and a contact number so guests can reach you.
+2. Create your event: date, venue and a banner. Sell tickets, take free RSVPs, or both.
+3. Share one link on WhatsApp, Instagram or your status.
+
+Create your first event: {{new_event_url}}
+
+What you get on Ganor
+- Tickets on WhatsApp. Guests don’t need an app or an account. They get a QR ticket on their phone and save it to their WhatsApp in one tap, with a copy by email.
+- Any phone is your gate. Give your gate team their own sign-in to scan tickets. Each ticket works once, so no one gets in twice and you see who’s arrived.
+- Get DP. Upload your event design once. Guests add their photo and name to make an “I’ll be there” picture for their status, and every post spreads your event.
+- Card, transfer or USSD. One clear fee per paid ticket that already covers payment charges. You choose whether the buyer pays it or you do.
+- RSVPs your way. Take free RSVPs with your own questions, cap the numbers, keep an event private to people with the link, and download your guest list any time.
+
+Open your dashboard: {{dashboard_url}}
+
+Need a hand? Reply to this email or WhatsApp 0810 674 2222.
+The Ganor team

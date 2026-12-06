@@ -13,6 +13,7 @@ python3 tools/emails.py
 | `signatures.html` | Two signatures: Ganor Support and Ahmad Abdallah. Open it in a browser, copy one, and paste it into your mail app's signature settings |
 | `ticket-confirmation.html` / `.txt` | Sent after someone buys a ticket |
 | `newsletter.html` | Marketing email, with unsubscribe links |
+| `host-welcome.html` / `.txt` | Sent by the app to each new host, once, on their first dashboard visit. The build also writes it into the app (`src/lib/emails/host-welcome.ts`) |
 | `preview/` | The same emails filled with sample data, for viewing in a browser |
 
 ## How they're built
@@ -32,6 +33,8 @@ Tags look like `{{first_name}}`. Change them to your sending tool's syntax. For 
 - Host: `host_name`, `host_logo_url` (square), `host_phone`, `host_email`
 - Ticket: `ticket_type`, `ticket_qty`, `holder_name`, `ticket_code`, `qr_image_url` (a PNG, at least 368px), `ticket_url`, `calendar_url`
 - Payment: `order_id`, `paid_at`, `subtotal`, `fee`, `total`, `payment_method`
+
+**Host welcome:** `dashboard_url`, `new_event_url` (the app fills these in)
 
 **Newsletter:** `unsubscribe_url`, `preferences_url`, `event_url`. The three events in it are examples; replace them each time you send.
 

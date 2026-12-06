@@ -411,6 +411,88 @@ def welcome():
     return shell("Welcome to Ganor", "You’re on the list. Here’s what to expect.", header, body, footer(marketing=True))
 
 
+# ---------- 7. Welcome for new hosts (sent by the app once, on their first dashboard visit) ----------
+
+APP = "https://app.ganor.ng"
+
+
+def host_welcome():
+    header = header_hero("Welcome, host", "Let’s fill<br>your event.", "Your Ganor host account is ready. Here’s how to get your first event live today.", "Open your dashboard", "{{dashboard_url}}", animated=True)
+
+    def step(n, title, text):
+        return f"""<tr><td valign="top" width="44" style="padding-top:16px;">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" valign="middle" width="30" height="30" bgcolor="{INDIGO}" style="width:30px;height:30px;background:{INDIGO};border-radius:999px;font-family:{HEAD};font-size:14px;line-height:30px;font-weight:800;color:#FFFFFF;">{n}</td></tr></table>
+</td><td valign="top" style="padding-top:16px;font-family:{SANS};font-size:15px;line-height:22px;color:{INK};"><b style="font-family:{HEAD};font-size:16px;">{title}</b><br><span style="color:{MUTED};">{text}</span></td></tr>"""
+
+    tools = [
+        ("whatsapp", "Tickets on WhatsApp.", "Guests don’t need an app or an account. They get a QR ticket on their phone and save it to their WhatsApp in one tap, with a copy by email."),
+        ("scan", "Any phone is your gate.", "Give your gate team their own sign-in to scan tickets. Each ticket works once, so no one gets in twice and you see who’s arrived."),
+        ("share", "Get DP.", "Upload your event design once. Guests add their photo and name to make an “I’ll be there” picture for their status, and every post spreads your event."),
+        ("wallet", "Card, transfer or USSD.", "One clear fee per paid ticket that already covers payment charges. You choose whether the buyer pays it or you do."),
+        ("doc", "RSVPs your way.", "Take free RSVPs with your own questions, cap the numbers, keep an event private to people with the link, and download your guest list any time."),
+    ]
+    rows = "".join(icon_row(i, f"<b>{t}</b> <span style=\"color:{MUTED};\">{d}</span>", top=16) for i, t, d in tools)
+
+    body = (
+        kicker("Get started", icon="check-circle")
+        + h1("Hi {{first_name}}, welcome to Ganor.")
+        + p("You can publish your first event in a few minutes. Three steps:")
+        + f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;">
+{step(1, "Finish your profile", "Add your name, logo and a contact number so guests can reach you. You’ll need the number before you publish.")}
+{step(2, "Create your event", "Date, venue and a banner. Sell tickets, take free RSVPs, or both.")}
+{step(3, "Share one link", "Post it on WhatsApp, Instagram or your status. Your event page looks good wherever it lands.")}
+</table>"""
+        + f'<div style="margin-top:26px;">{button("Create your first event", "{{new_event_url}}")}</div>'
+        + panel(
+            f"""<p style="margin:0;font-family:{SANS};font-size:13px;line-height:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{MUTED};">What you get on Ganor</p>
+<p style="margin:6px 0 0;font-family:{HEAD};font-size:20px;line-height:26px;font-weight:800;color:{INK};">Tools most ticketing apps don’t give you</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+{rows}
+</table>""",
+            top=34,
+        )
+        + p(f'Need a hand setting up? Reply to this email or <a href="https://wa.me/2348106742222" style="color:{INDIGO};font-weight:600;">WhatsApp us on 0810 674 2222</a>. A real person answers.', top=28, size=15, color=MUTED)
+        + p("The Ganor team", top=22, size=15)
+    )
+    html = shell("Welcome to Ganor", "Your host account is ready. Publish your first event in a few minutes.", header, body, footer(marketing=False))
+    txt = f"""Hi {{{{first_name}}}}, welcome to Ganor.
+
+Your host account is ready. You can publish your first event in a few minutes:
+
+1. Finish your profile: add your name, logo and a contact number so guests can reach you.
+2. Create your event: date, venue and a banner. Sell tickets, take free RSVPs, or both.
+3. Share one link on WhatsApp, Instagram or your status.
+
+Create your first event: {{{{new_event_url}}}}
+
+What you get on Ganor
+""" + "\n".join(f"- {t} {d}" for _, t, d in tools) + """
+
+Open your dashboard: {{dashboard_url}}
+
+Need a hand? Reply to this email or WhatsApp 0810 674 2222.
+The Ganor team
+"""
+    return html, txt
+
+
+def export_app_template(html, txt):
+    """Write the host welcome into the app as a TypeScript module (ganor-app/src/lib/emails/host-welcome.ts)."""
+    app = ROOT.parent / "ganor-app"
+    if not (app / "src/lib").exists():
+        return
+    import json
+    out = app / "src/lib/emails"
+    out.mkdir(exist_ok=True)
+    (out / "host-welcome.ts").write_text(
+        "// Generated by tools/emails.py in the ganor.ng site repo. Edit the template there, not here.\n"
+        "// Merge tags: {{first_name}}, {{dashboard_url}}, {{new_event_url}}.\n"
+        f"export const HOST_WELCOME_SUBJECT = {json.dumps('Welcome to Ganor: let’s get your first event live')}\n"
+        f"export const HOST_WELCOME_HTML = {json.dumps(html, ensure_ascii=False)}\n"
+        f"export const HOST_WELCOME_TEXT = {json.dumps(txt, ensure_ascii=False)}\n"
+    )
+
+
 SAMPLE = {
     "first_name": "Fatima", "event_name": "Northern Tech Summit", "event_date": "Saturday, 13 December 2026",
     "event_time": "9:00 am", "gate_time": "8:30 am", "venue_name": "Abuja International Conference Centre",
@@ -422,6 +504,7 @@ SAMPLE = {
     "qr_image_url": "sample-qr.png", "unsubscribe_url": "#", "preferences_url": "#", "event_url": "#",
     "next_step": "We’ll let you know as soon as events near you are on Ganor.", "subject": "A note from Ganor", "preheader": "", "button_label": "Open Ganor", "button_url": SITE,
     "sender_name": "Ahmad Abdallah", "sender_role": "Team",
+    "dashboard_url": "#", "new_event_url": "#",
 }
 
 
@@ -438,6 +521,8 @@ def main():
     html, txt = ticket(); files["ticket-confirmation.html"] = html; files["ticket-confirmation.txt"] = txt
     files["newsletter.html"] = newsletter()
     files["welcome.html"] = welcome()
+    html, txt = host_welcome(); files["host-welcome.html"] = html; files["host-welcome.txt"] = txt
+    export_app_template(html, txt)
     files["signatures.html"] = signatures_page()
     for name, content in files.items():
         (OUT / name).write_text(content if name.endswith(".html") else text_version(content))
