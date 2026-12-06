@@ -99,6 +99,17 @@ def expand(text: str) -> str:
     return re.sub(r"\{\{(icon|svg|qr|include):([^}]+)\}\}", repl, text)
 
 
+def rootify(html: str) -> str:
+    """404.html is served at any missing path (e.g. /events/kano), so relative links and files would resolve
+    under that path and break. Make every relative URL start at the site root."""
+    def fix(m: re.Match) -> str:
+        attr, q, url = m.group(1), m.group(2), m.group(3)
+        if re.match(r"(?:[a-z][a-z0-9+.-]*:|//|/|#)", url, re.I):
+            return m.group(0)
+        return f"{attr}={q}/{url[2:] if url.startswith('./') else url}{q}"
+    return re.sub(r"\b(href|src|action|poster)=([\"'])([^\"']*)\2", fix, html)
+
+
 def main() -> None:
     pattern_tile()
     for page in sorted(SRC.glob("*.html")):
@@ -114,6 +125,8 @@ def main() -> None:
         if path.exists():
             path.write_text(launch(path.read_text(), name, base="https://app.ganor.ng"))
     print("launch mode: links go to app.ganor.ng")
+    (ROOT / "404.html").write_text(rootify((ROOT / "404.html").read_text()))
+    print("404.html: root-relative links")
     (ROOT / "sitemap.xml").write_text(seo.sitemap())
     print("built sitemap.xml")
 

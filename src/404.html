@@ -10,12 +10,37 @@
 <body class="plain">
 {{sprite}}
 {{include:header.html}}
-<main id="main" class="page wrap">
-  <p class="label">Not found</p>
-  <h1 class="h2">We couldn’t find that page.</h1>
-  <div class="prose">
-    <p>The link may be old, or the page may have moved. Ganor opens in Kano on 30 November 2026.</p>
-    <p><a class="btn btn--primary" href="./"><span>Go to the home page</span><span class="btn__arrow">{{icon:arrow}}</span></a></p>
+<main id="main" class="lost wrap">
+  <div class="lost__grid">
+    <div class="lost__art" data-lost>
+      <div class="lost__code">
+        <span aria-hidden="true">4</span>
+        <button class="lost__g" type="button" data-lost-spin aria-label="Look for the page again">
+          <svg viewBox="0 0 120 120" overflow="visible" focusable="false">
+            <defs><mask id="lost-mask" maskUnits="userSpaceOnUse" x="-30" y="-30" width="180" height="180"><rect x="-30" y="-30" width="180" height="180" fill="#fff"/><path data-pin fill="#000" d="M11.98,121.46 L34.47,51.22 L35.25,49.21 L36.27,47.13 L37.46,45.14 L38.71,43.39 L40.45,41.38 L42.36,39.56 L44.45,37.93 L46.69,36.51 L49.06,35.32 L51.53,34.36 L54.08,33.66 L56.69,33.20 L59.34,33.01 L61.99,33.07 L64.62,33.40 L67.20,33.98 L69.72,34.81 L72.14,35.88 L74.44,37.19 L76.61,38.71 L78.62,40.45 L80.44,42.36 L82.07,44.45 L83.49,46.69 L84.68,49.06 L85.64,51.53 L86.34,54.08 L86.80,56.69 L86.99,59.34 L86.93,61.99 L86.60,64.62 L86.02,67.20 L85.19,69.72 L84.12,72.14 L82.81,74.44 L81.29,76.61 L79.89,78.25 L78.25,79.89 L76.48,81.39 L74.72,82.63 L11.98,121.46Z"/></mask></defs>
+            <circle cx="60" cy="60" r="43.5" fill="none" stroke="currentColor" stroke-width="33" mask="url(#lost-mask)"/>
+          </svg>
+        </button>
+        <span aria-hidden="true">4</span>
+      </div>
+      <p class="lost__say" aria-live="polite" data-lost-say='["Still looking…","Not here either.","Ba a gano ba: not found, in Hausa."]'>Tap the G to look again.</p>
+    </div>
+
+    <div class="lost__copy">
+      <p class="label">Page not found</p>
+      <h1 class="lost__title">Even our pin can’t find this page.</h1>
+      <p class="lost__lede">The link may be old, or the page may have moved. Head home, or look for an event instead.</p>
+      <form class="lost__search" action="https://app.ganor.ng/events" method="get" role="search">
+        <label class="sr-only" for="lost-q">Search events</label>
+        <span class="lost__icon" aria-hidden="true">{{icon:search}}</span>
+        <input id="lost-q" name="q" type="search" placeholder="Event, venue or city" autocomplete="off" enterkeyhint="search">
+        <button class="btn btn--primary btn--sm" type="submit"><span>Find</span></button>
+      </form>
+      <div class="lost__actions">
+        <a class="btn btn--primary" href="/"><span>Go to the home page</span><span class="btn__arrow">{{icon:arrow}}</span></a>
+        <a class="btn btn--ghost" href="https://app.ganor.ng/events"><span>See all events</span></a>
+      </div>
+    </div>
   </div>
 </main>
 {{include:footer.html}}
