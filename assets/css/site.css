@@ -661,17 +661,57 @@ button, .btn, .chip, .nav__links a, .cat, .role span { -webkit-user-select: none
 .name__lede { max-width: 34em; font-size: 19px; line-height: 30px; color: var(--ganor-muted); text-wrap: pretty; }
 .name__lede b { color: var(--ganor-ink); }
 
-/* gano + r = Ganor: the pieces drop in one after another once the line is on screen. */
-.name__build { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.nb { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: var(--ganor-radius-pill); font: 800 22px/1 var(--ganor-font-display); }
+/* gano + r = Ganor: once the line is on screen the pieces pop in one after another, left to right.
+   The last pill pops in as a round badge, the pin turns into place, then the pill opens to the right to show the name. */
+.name__build { --nb-h: 48px; --nb-m: 22px; --nb-f: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+@media (max-width: 420px) { .name__build { --nb-h: 42px; --nb-m: 19px; --nb-f: 19px; gap: 7px; } .nb { padding-inline: 14px; } }
+.nb { display: inline-flex; align-items: center; gap: 8px; height: var(--nb-h); padding: 0 18px; border-radius: var(--ganor-radius-pill); font: 800 var(--nb-f)/1 var(--ganor-font-display); }
 .nb--word { background: #fff; color: var(--ganor-indigo); box-shadow: inset 0 0 0 1.5px var(--ganor-line); }
-.nb--r { width: 48px; padding: 0; justify-content: center; background: var(--ganor-marigold); color: var(--ganor-ink); }
-.nb--brand { background: var(--ganor-indigo); color: #fff; padding-left: 14px; }
-.nb__mark { display: inline-grid; width: 22px; height: 22px; }
+.nb--r { width: var(--nb-h); padding: 0; justify-content: center; background: var(--ganor-marigold); color: var(--ganor-ink); }
+.nb--brand { position: relative; overflow: hidden; isolation: isolate; background: var(--ganor-indigo); color: #fff; padding-left: calc((var(--nb-h) - var(--nb-m)) / 2); }
+.nb--brand::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .22) 50%, transparent 70%); transform: translateX(-110%); }
+.nb__mark { display: inline-grid; width: var(--nb-m); height: var(--nb-m); }
 .nb__mark svg { width: 100%; height: 100%; }
-.nb__op { font: 700 22px/1 var(--ganor-font-display); color: var(--ganor-muted); }
-.js .name__build > [aria-hidden] { opacity: 0; transform: translateY(10px) scale(.94); transition: opacity 360ms ease, transform 520ms var(--ganor-ease-out); transition-delay: calc(240ms + var(--k, 0) * 110ms); }
-.js .name__build.is-in > [aria-hidden] { opacity: 1; transform: none; }
+.nb__op { font: 700 var(--nb-f)/1 var(--ganor-font-display); color: var(--ganor-muted); }
+
+.js .name__build[data-reveal] { opacity: 1; transform: none; transition: none; }
+.js .name__build > [aria-hidden] { opacity: 0; }
+.js .name__build.is-in > [aria-hidden] { animation: nb-pop 620ms var(--ganor-ease-out) both; animation-delay: calc(160ms + var(--k, 0) * 140ms); }
+.js .name__build .nb--brand { clip-path: inset(0 calc(100% - var(--nb-h)) 0 0 round calc(var(--nb-h) / 2)); }
+.js .name__build .nb__mark { transform: rotate(-200deg) scale(.3); }
+.js .name__build .nb__name { opacity: 0; }
+.js .name__build.is-in .nb--brand { animation: nb-pop 620ms var(--ganor-ease-out) 720ms both, nb-open 640ms cubic-bezier(.23, 1, .32, 1) 1180ms both; }
+.js .name__build.is-in .nb__mark { animation: nb-turn 760ms var(--ganor-ease-out) 800ms both; }
+.js .name__build.is-in .nb__name { animation: nb-name 520ms var(--ganor-ease-out) 1260ms both; }
+.js .name__build.is-in .nb--brand::after { animation: nb-shine 900ms var(--ganor-ease-in-out) 1800ms both; }
+@keyframes nb-pop {
+  0% { opacity: 0; transform: translateX(-18px) scale(.55); }
+  55% { opacity: 1; transform: translateX(3px) scale(1.08); }
+  80% { transform: translateX(-1px) scale(.98); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes nb-open {
+  from { clip-path: inset(0 calc(100% - var(--nb-h)) 0 0 round calc(var(--nb-h) / 2)); }
+  to { clip-path: inset(0 0 0 0 round calc(var(--nb-h) / 2)); }
+}
+@keyframes nb-turn {
+  0% { transform: rotate(-200deg) scale(.3); }
+  65% { transform: rotate(14deg) scale(1.12); }
+  100% { transform: none; }
+}
+@keyframes nb-name {
+  from { opacity: 0; transform: translateX(-12px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes nb-shine { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .name__build > [aria-hidden] { transition: opacity 300ms ease 200ms; }
+  .js .name__build.is-in > [aria-hidden] { opacity: 1; }
+  .js .name__build.is-in > [aria-hidden], .js .name__build.is-in .nb--brand, .js .name__build .nb__mark, .js .name__build .nb__name, .js .name__build .nb--brand::after { animation: none !important; }
+  .js .name__build .nb--brand { clip-path: none; }
+  .js .name__build .nb__mark { transform: none; }
+  .js .name__build .nb__name { opacity: 1; }
+}
 
 /* The entry is shaped like a Ganor ticket: headline part, a perforated tear, and a stub. */
 .dict { position: relative; display: grid; gap: 18px; padding: clamp(22px, 3vw, 32px); border-radius: 26px; background: #fff; box-shadow: 0 1px 0 var(--ganor-line), 0 28px 60px -34px rgba(21, 19, 42, .35); }
