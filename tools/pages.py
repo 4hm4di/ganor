@@ -195,7 +195,7 @@ page("terms", "Terms of use", "The terms for using Ganor as a host, a gate team 
  "Legal", "Terms of use", "The rules for using Ganor, written to be read. Please read them before you host, buy or list on Ganor.",
  [
  ("about", "About these terms", "doc", """
-      <p>These terms apply when you use ganor.ng, the Ganor app at app.ganor.ng or any Ganor service (together, “Ganor”). “We” and “us” mean Ganor. “You” means anyone using Ganor: a <b>host</b> who runs an event, a <b>gate team member</b> who scans tickets for a host, or a <b>guest</b> who RSVPs or buys a ticket.</p>
+      <p>These terms apply when you use ganor.ng, the Ganor app at app.ganor.ng or any Ganor service (together, “Ganor”). “We” and “us” mean Ganor Ltd (RC 10087497), a company registered in Nigeria. “You” means anyone using Ganor: a <b>host</b> who runs an event, a <b>gate team member</b> who scans tickets for a host, or a <b>guest</b> who RSVPs or buys a ticket.</p>
       <p>By using Ganor you agree to these terms, our <a href="acceptable-use.html">acceptable use policy</a>, <a href="privacy.html">privacy policy</a>, <a href="refunds.html">refund policy</a> and <a href="ticket-delivery.html">ticket delivery policy</a>.</p>"""),
  ("who", "Who can use Ganor", "users", """
       <ul>
@@ -268,7 +268,7 @@ page("privacy", "Privacy policy", "What personal data Ganor collects, why, who i
  "Legal", "Privacy policy", "What we collect, why we collect it, and the choices you have. We only collect what we need to run Ganor.",
  [
  ("who", "Who we are", "info", """
-      <p>Ganor (“we”) runs ganor.ng and the Ganor app at app.ganor.ng, and is responsible for the personal data described here. We follow the Nigeria Data Protection Act 2023.</p>"""),
+      <p>Ganor Ltd (RC 10087497), a company registered in Nigeria (“we”), runs ganor.ng and the Ganor app at app.ganor.ng, and is responsible for the personal data described here. We follow the Nigeria Data Protection Act 2023.</p>"""),
  ("collect", "What we collect", "doc", """
       <h3>When you sign up for updates</h3>
       <p>Your name, your WhatsApp number or email (you choose), whether you’re a host or a guest, and the kind of event you’re interested in, if you tell us.</p>

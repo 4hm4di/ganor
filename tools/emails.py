@@ -123,7 +123,7 @@ def footer(marketing=False):
     )
     return f"""<tr><td align="center" style="padding:30px 20px 0;font-family:{SANS};font-size:12px;line-height:19px;color:{MUTED};">
   <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>{icons}</tr></table>
-  <p style="margin:18px 0 0;">{why}Ganor · No. 15 Guda Abdullahi Road, Farm Center, Kano<br>
+  <p style="margin:18px 0 0;">{why}Ganor Ltd · RC 10087497 · No. 15 Guda Abdullahi Road, Farm Center, Kano<br>
   <a href="mailto:support@ganor.ng" style="color:{MUTED};">support@ganor.ng</a> &nbsp;·&nbsp; <a href="tel:+2348106742222" style="color:{MUTED};text-decoration:none;">0810 674 2222</a><br>
   <a href="{SITE}/terms.html" style="color:{MUTED};">Terms</a> &nbsp;·&nbsp; <a href="{SITE}/privacy.html" style="color:{MUTED};">Privacy</a> &nbsp;·&nbsp; <a href="{SITE}/refunds.html" style="color:{MUTED};">Refunds</a></p>
 </td></tr>"""
@@ -200,7 +200,8 @@ While you wait:
 Need us now? WhatsApp 0810 674 2222.
 
 The Ganor team
-support@ganor.ng · ganor.ng"""
+support@ganor.ng · ganor.ng
+Ganor Ltd · RC 10087497"""
     return html, txt
 
 
@@ -333,7 +334,7 @@ Changes and refunds are up to the host: https://ganor.ng/refunds.html
 
 Didn't buy this? Reply to this email or write to support@ganor.ng.
 
-Ganor · ganor.ng"""
+Ganor Ltd · RC 10087497 · ganor.ng"""
     return html, txt
 
 
