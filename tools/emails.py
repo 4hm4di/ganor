@@ -108,10 +108,10 @@ def footer(marketing=False):
     icons = "".join(
         f'<td style="padding:0 7px;"><a href="{url}" style="text-decoration:none;"><img src="{IMG}/social-{n}-ink.png" width="20" height="20" alt="{label}" style="width:20px;height:20px;"></a></td>'
         for n, label, url in [
-            ("instagram", "Instagram", "https://www.instagram.com/ganor.ng"),
-            ("tiktok", "TikTok", "https://www.tiktok.com/@ganor.ng"),
-            ("x", "X", "https://x.com/ganorng"),
-            ("facebook", "Facebook", "https://www.facebook.com/people/Ganor/61596380254042/"),
+            ("instagram", "Instagram", "https://www.instagram.com/ganorhq"),
+            ("tiktok", "TikTok", "https://www.tiktok.com/@ganorhq"),
+            ("x", "X", "https://x.com/ganorhq"),
+            ("facebook", "Facebook", "https://www.facebook.com/ganorhq"),
             ("whatsapp", "WhatsApp", "https://wa.me/2348106742222"),
         ]
     )
@@ -209,8 +209,8 @@ support@ganor.ng · ganor.ng"""
 def signature(name, role):
     social = "".join(
         f'<td style="padding-right:10px;"><a href="{url}" style="text-decoration:none;"><img src="{IMG}/social-{n}-ink.png" width="16" height="16" alt="{label}" style="width:16px;height:16px;display:block;border:0;"></a></td>'
-        for n, label, url in [("instagram", "Instagram", "https://www.instagram.com/ganor.ng"), ("tiktok", "TikTok", "https://www.tiktok.com/@ganor.ng"),
-                              ("x", "X", "https://x.com/ganorng"), ("facebook", "Facebook", "https://www.facebook.com/people/Ganor/61596380254042/"),
+        for n, label, url in [("instagram", "Instagram", "https://www.instagram.com/ganorhq"), ("tiktok", "TikTok", "https://www.tiktok.com/@ganorhq"),
+                              ("x", "X", "https://x.com/ganorhq"), ("facebook", "Facebook", "https://www.facebook.com/ganorhq"),
                               ("whatsapp", "WhatsApp", "https://wa.me/2348106742222")]
     )
     return f"""<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:{SANS};color:{INK};">

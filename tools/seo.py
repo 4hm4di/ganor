@@ -13,14 +13,14 @@ SITE = "https://ganor.ng"
 OG_VERSION = "9"
 NAME = "Ganor"
 LOCALE = "en_NG"
-X_HANDLE = "@ganorng"
+X_HANDLE = "@ganorhq"
 UPDATED = "2026-11-10"
 
 SOCIAL = [
-    "https://www.instagram.com/ganor.ng",
-    "https://www.tiktok.com/@ganor.ng",
-    "https://x.com/ganorng",
-    "https://www.facebook.com/people/Ganor/61596380254042/",
+    "https://www.instagram.com/ganorhq",
+    "https://www.tiktok.com/@ganorhq",
+    "https://x.com/ganorhq",
+    "https://www.facebook.com/ganorhq",
 ]
 
 # slug: (path, share title, description, share image, image alt, breadcrumb name)
