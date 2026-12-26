@@ -4,6 +4,7 @@ Run: python3 tools/pages.py && python3 tools/build.py
 from pathlib import Path
 SRC = Path(__file__).resolve().parent.parent / "src"
 UPDATED = "21 November 2026"
+PRIVACY_UPDATED = "26 December 2026"
 
 def page(slug, title, desc, label, h1, lede, sections, meta=None, nav_title="On this page"):
     nav = "\n".join(f'        <li><a href="#{sid}">{name}</a></li>' for sid, name, _icon, _body in sections)
@@ -305,7 +306,7 @@ page("privacy", "Privacy policy", "What personal data Ganor collects, why, who i
         <li><b>The host’s gate team:</b> what they need to check you in, such as your name and ticket type when your code is scanned.</li>
         <li><b>Everyone who visits Ganor:</b> a host’s profile and contact details on their event pages. If you leave a rating, your stars, your comment and either your first name and last initial or “Verified attendee” (your choice). Never a guest’s phone number. The host can reply publicly.</li>
         <li><b>Payment partners:</b> to process payments and payouts.</li>
-        <li><b>Service providers:</b> to run Ganor, send emails and WhatsApp messages, and deliver website form submissions to our inbox. Some are outside Nigeria, including Supabase (UK), Vercel, Brevo (email), Google (if you sign in with Google) and Meta (WhatsApp). We use their data protection terms to keep your data safe.</li>
+        <li><b>Service providers:</b> to run Ganor, send emails and WhatsApp messages, and deliver website form submissions to our inbox. Some are outside Nigeria, including Supabase (UK), Cloudflare (hosting and security), Brevo (email), Google (if you sign in with Google) and Meta (WhatsApp). We use their data protection terms to keep your data safe.</li>
         <li><b>Authorities:</b> when the law requires it.</li>
       </ul>"""),
  ("keep", "How long we keep it", "clock", """
@@ -323,7 +324,7 @@ page("privacy", "Privacy policy", "What personal data Ganor collects, why, who i
  ("safety", "Security", "lock", """
       <p>We protect your data with access controls, encryption in transit and scrambled passwords. Accounts work on one device at a time and sign out when idle. If a breach puts your data at risk, we’ll tell you and the Nigeria Data Protection Commission as the law requires.</p>"""),
  ("contact", "Contact", "support", CONTACT),
- ], meta=f"Last updated {UPDATED}")
+ ], meta=f"Last updated {PRIVACY_UPDATED}")
 
 # ---------------- REFUNDS ----------------
 page("refunds", "Refund policy", "How refunds work on Ganor: who to contact, what happens when an event is cancelled, RSVP plan payments, and when Ganor steps in.",

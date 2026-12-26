@@ -70,12 +70,13 @@ The form in `#join` posts JSON to the URL in its `data-endpoint` attribute:
 
 With no endpoint set, it opens WhatsApp with the details filled in, so sign-ups still reach the team. To collect sign-ups in a sheet or form service, set `data-endpoint` on the `<form data-join>` in `src/index.html` and rebuild.
 
-## Deploy (GitHub Pages)
+## Deploy (Cloudflare)
 
-1. Repo settings → Pages → Deploy from branch → `main`, folder `/ (root)`.
-2. Custom domain: the `CNAME` file contains `ganor.ng`. In Pages settings, check the custom domain shows ganor.ng, then tick **Enforce HTTPS** once the certificate is issued.
-3. The old preview address https://4hm4di.github.io/ganor/ now redirects to https://ganor.ng.
-4. DNS at the registrar:
+A push to `main` builds and publishes ganor.ng on Cloudflare Workers (Worker `ganor-website`, custom domains `ganor.ng` and `www.ganor.ng`).
+`wrangler.jsonc` holds the settings, `tools/cloudflare-worker.js` keeps the page addresses the same, and `.assetsignore` keeps sources and tools off the web.
+DNS for ganor.ng is managed in Cloudflare.
+
+**Fallback: GitHub Pages.** Pages still publishes `main` from the root folder. To go back, remove the two custom domains from the Worker, then add these DNS records:
    - `A @` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `CNAME www` → `<github-username>.github.io`
 
@@ -98,9 +99,3 @@ With no endpoint set, it opens WhatsApp with the details filled in, so sign-ups 
   `pip install playwright && python3 -m playwright install chromium && python3 tools/og.py`
 - The FAQ structured data is read from the FAQ on the page, so editing a question updates it automatically.
 - Share previews and Google only see the real thing once ganor.ng points to this site (see Deploy). After that, check previews with the [Facebook sharing debugger](https://developers.facebook.com/tools/debug/) and submit `https://ganor.ng/sitemap.xml` in [Google Search Console](https://search.google.com/search-console).
-
-## Hosting
-
-GitHub Pages serves the root files as they are. The same files also run on Cloudflare Workers:
-`wrangler.jsonc` holds the settings, `tools/cloudflare-worker.js` keeps the page addresses the same, and
-`.assetsignore` keeps sources and tools off the web.
