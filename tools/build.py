@@ -13,6 +13,8 @@ Placeholders
   {{include:partial.html}}       insert src/partials/partial.html
   {{seo:slug}}                   title, description, canonical, social cards, JSON-LD (tools/seo.py)
 """
+import base64
+import hashlib
 import pathlib
 import re
 
@@ -117,6 +119,24 @@ def rootify(html: str) -> str:
     return re.sub(r"\b(href|src|action|poster)=([\"'])([^\"']*)\2", fix, html)
 
 
+def write_script_hashes() -> None:
+    """The website only runs scripts it knows (tools/cloudflare-worker.js). Scripts written inside a page are
+    listed by fingerprint, so changing one needs a rebuild and nothing else can be slipped in."""
+    found = set()
+    for page in sorted(SRC.glob("*.html")):
+        html = (ROOT / page.name).read_text()
+        if re.search(r"<[a-z][^>]*\son[a-z]+=", html):
+            raise SystemExit(f"{page.name}: on…= handlers don't run on the website; use assets/js/site.js")
+        for attrs, body in re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S):
+            if "src=" in attrs or "ld+json" in attrs:
+                continue
+            found.add("'sha256-" + base64.b64encode(hashlib.sha256(body.encode()).digest()).decode() + "'")
+    (ROOT / "tools/script-hashes.js").write_text(
+        "// Written by tools/build.py: fingerprints of the scripts inside the pages.\n"
+        f'export const SCRIPT_HASHES = "{" ".join(sorted(found))}"\n')
+    print("script fingerprints:", len(found))
+
+
 def main() -> None:
     pattern_tile()
     for page in sorted(SRC.glob("*.html")):
@@ -140,6 +160,7 @@ def main() -> None:
         assert html.count("</body>") == 1, page.name
         path.write_text(html.replace("</body>", ANALYTICS + "\n</body>"))
     print("website statistics added")
+    write_script_hashes()
     (ROOT / "sitemap.xml").write_text(seo.sitemap())
     print("built sitemap.xml")
 

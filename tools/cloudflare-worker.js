@@ -1,6 +1,26 @@
 // Serves ganor.ng on Cloudflare with the same addresses it had on GitHub Pages:
 // /terms.html stays /terms.html, /terms works too, www goes to ganor.ng, and unknown pages get 404.html.
+import { SCRIPT_HASHES } from "./script-hashes.js"
+
+// Only the website's own scripts run, plus Cloudflare's visitor count. The join form may send to the two form services.
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' ${SCRIPT_HASHES} https://static.cloudflareinsights.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://cloudflareinsights.com https://formsubmit.co https://*.sibforms.com",
+  "form-action 'self' https://app.ganor.ng https://formsubmit.co https://*.sibforms.com",
+  "frame-ancestors 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "upgrade-insecure-requests",
+].join("; ")
+
 const HEADERS = {
+  "Content-Security-Policy": CSP,
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   "Strict-Transport-Security": "max-age=31536000",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "SAMEORIGIN",
