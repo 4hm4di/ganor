@@ -1,0 +1,13 @@
+// Cloudflare settings for ganor.ng: plain files plus one small script that keeps the page addresses.
+{
+  "name": "ganor-website",
+  "main": "tools/cloudflare-worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/*", "!/assets/*"]
+  }
+}

@@ -98,3 +98,9 @@ With no endpoint set, it opens WhatsApp with the details filled in, so sign-ups 
   `pip install playwright && python3 -m playwright install chromium && python3 tools/og.py`
 - The FAQ structured data is read from the FAQ on the page, so editing a question updates it automatically.
 - Share previews and Google only see the real thing once ganor.ng points to this site (see Deploy). After that, check previews with the [Facebook sharing debugger](https://developers.facebook.com/tools/debug/) and submit `https://ganor.ng/sitemap.xml` in [Google Search Console](https://search.google.com/search-console).
+
+## Hosting
+
+GitHub Pages serves the root files as they are. The same files also run on Cloudflare Workers:
+`wrangler.jsonc` holds the settings, `tools/cloudflare-worker.js` keeps the page addresses the same, and
+`.assetsignore` keeps sources and tools off the web.
