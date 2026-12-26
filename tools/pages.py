@@ -298,7 +298,7 @@ page("privacy", "Privacy policy", "What personal data Ganor collects, why, who i
         <li>To process payments and pay hosts.</li>
         <li>To send you one WhatsApp message after an event asking you to rate it, only if you ticked that box at checkout. Reply STOP and we won’t send another.</li>
         <li>To show guests’ ratings of events and hosts, so people can choose events with confidence.</li>
-        <li>To tell you about new events and other Ganor updates, if you signed up for them.</li>
+        <li>To tell you about new events and other Ganor updates, if you signed up for them. Hosts choose this in their profile, where it&rsquo;s off until they tick it, and can turn it off any time.</li>
         <li>To keep Ganor safe and stop fraud, such as fake RSVPs.</li>
         <li>To meet our legal duties.</li>
       </ul>
