@@ -24,6 +24,13 @@ import seo
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 
+# Cloudflare Web Analytics (no cookies), on the website's pages only. The token is public. Keep Cloudflare's
+# automatic install off: it would also add this to app.ganor.ng, where ticket links are private.
+ANALYTICS = (
+    '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+    """data-cf-beacon='{"token": "68fb0b1383bb48c697a4ed3af82cfe4d", "spa": false}'></script>"""
+)
+
 
 _SVG_COUNT = [0]
 
@@ -127,6 +134,12 @@ def main() -> None:
     print("launch mode: links go to app.ganor.ng")
     (ROOT / "404.html").write_text(rootify((ROOT / "404.html").read_text()))
     print("404.html: root-relative links")
+    for page in sorted(SRC.glob("*.html")):
+        path = ROOT / page.name
+        html = path.read_text()
+        assert html.count("</body>") == 1, page.name
+        path.write_text(html.replace("</body>", ANALYTICS + "\n</body>"))
+    print("website statistics added")
     (ROOT / "sitemap.xml").write_text(seo.sitemap())
     print("built sitemap.xml")
 
