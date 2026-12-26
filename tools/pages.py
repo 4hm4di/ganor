@@ -287,7 +287,9 @@ page("privacy", "Privacy policy", "What personal data Ganor collects, why, who i
         <li><b>Payments:</b> handled by our licensed payment partners. We receive confirmation of payment, not your card details.</li>
       </ul>
       <h3>Cookies</h3>
-      <p>We don’t use advertising or tracking cookies. The Ganor app uses only the cookies it needs to work: keeping you signed in (they end when you close your browser), signing you out after 30 minutes without activity, keeping a gate phone signed in, and showing a short message after you save something, and one cookie that lets us limit how many RSVPs one phone can make for an event. The ganor.ng website stores one small note in your browser so the opening animation only plays once per visit.</p>"""),
+      <p>We don’t use advertising or tracking cookies. The Ganor app uses only the cookies it needs to work: keeping you signed in (they end when you close your browser), signing you out after 30 minutes without activity, keeping a gate phone signed in, and showing a short message after you save something, and one cookie that lets us limit how many RSVPs one phone can make for an event. The ganor.ng website stores one small note in your browser so the opening animation only plays once per visit.</p>
+      <h3>Website statistics</h3>
+      <p>On the ganor.ng website we use Cloudflare Web Analytics to count visits. It shows us which pages are opened, how fast they load, the site that sent you, and your country, browser and type of device. It doesn’t use cookies or follow you to other websites. We don’t use it in the Ganor app, so event pages and ticket links are not included.</p>"""),
  ("use", "How we use it", "settings", """
       <ul>
         <li>To run your account, keep it to one device at a time, and keep it secure.</li>
