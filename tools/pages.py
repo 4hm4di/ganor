@@ -112,6 +112,7 @@ page("docs", "Docs", "How Ganor works for hosts, gate teams and guests: accounts
       <ul>
         <li>A paid plan is paid before the event is published, and covers that one event. To pay, email support@ganor.ng with the reference in your event’s <b>Plan</b> card and we’ll send the bank details; once Ganor confirms your payment, you can publish.</li>
         <li>On the Free plan, RSVPs close when 30 guests have registered. You can upgrade from your event page at any time.</li>
+        <li>Until you pay, you can move to any plan, including Free. Once a plan is paid for, it can&rsquo;t be moved down.</li>
         <li>The Free plan includes one gate account for the event. Paid plans can have as many as you need.</li>
         <li>Paid plans include <b>Get DP</b>: upload your event design (1080 × 1350 px works best) and each guest adds their photo and name to make an &ldquo;I&rsquo;ll be there&rdquo; picture. Guests&rsquo; photos stay on their phones. Paid-ticket events include it too.</li>
         <li>Paid plans and paid-ticket events include a <b>floor plan</b>: set out tables, rows, standing areas and extra floors, then seat guests one by one or all at once. Guests see their seat on their ticket, and your gate team sees it when they scan. You can print the plan or save it as a PDF, with or without guest names.</li>
