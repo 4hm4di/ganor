@@ -4,6 +4,8 @@ Run: python3 tools/pages.py && python3 tools/build.py
 from pathlib import Path
 SRC = Path(__file__).resolve().parent.parent / "src"
 UPDATED = "21 November 2026"
+REFUNDS_UPDATED = "26 December 2026"
+TERMS_UPDATED = "26 December 2026"
 PRIVACY_UPDATED = "26 December 2026"
 
 def page(slug, title, desc, label, h1, lede, sections, meta=None, nav_title="On this page"):
@@ -222,7 +224,7 @@ page("terms", "Terms of use", "The terms for using Ganor as a host, a gate team 
         <li>Describe your event honestly: date, time, venue, prices and what’s included.</li>
         <li>Give a WhatsApp or call number guests can reach you on, and answer their questions. You can’t publish without one.</li>
         <li>Run the event as described. If you change or cancel it, tell your guests straight away.</li>
-        <li>Refund guests if you cancel a paid event, and handle other refund requests fairly (see the <a href="refunds.html">refund policy</a>).</li>
+        <li>Refund guests everything they paid if you cancel a paid event (Ganor returns its fee to you for these refunds), and handle other refund requests fairly (see the <a href="refunds.html">refund policy</a>).</li>
         <li>Make sure your event, venue and ticket sales follow the law and any permits you need.</li>
         <li>Use guests’ details, including their answers to your RSVP questions, only to run your event.</li>
       </ul>"""),
@@ -265,7 +267,7 @@ page("terms", "Terms of use", "The terms for using Ganor as a host, a gate team 
       </ul>
       <p>The Ganor name, logo and symbol are Ganor’s. Please don’t use them without asking.</p>"""),
   ("contact", "Contact", "support", CONTACT),
- ], meta=f"Last updated {UPDATED}")
+ ], meta=f"Last updated {TERMS_UPDATED}")
 
 # ---------------- PRIVACY ----------------
 page("privacy", "Privacy policy", "What personal data Ganor collects, why, who it’s shared with, and your rights under the Nigeria Data Protection Act 2023.",
@@ -336,9 +338,10 @@ page("refunds", "Refund policy", "How refunds work on Ganor: who to contact, wha
  ("host", "Ask the host first", "chat", """
       <p>Each event is run by its host. For any question about refunds, changes or the event itself, <b>contact the host</b> on the WhatsApp or phone number shown on the event page.</p>"""),
  ("cancelled", "If an event is cancelled", "close-circle", """
-      <p>If the host cancels a paid event, everyone who bought a ticket gets their money back, including the Ganor fee. The refund goes back the way you paid.</p>"""),
+      <p>If the host cancels a paid event, everyone who bought a ticket gets back <b>everything they paid, including the Ganor fee</b>. The host sends the refund, and Ganor returns its fee to the host so you&rsquo;re refunded in full.</p>"""),
  ("changed", "If an event changes", "calendar", """
-      <p>If the date, time or venue changes, the host should tell guests straight away, and the event page shows the new details. If you can’t make the new date or place, ask the host for a refund.</p>"""),
+      <p>If the date, time or venue changes, the host should tell guests straight away, and the event page shows the new details. If you can’t make the new date or place, ask the host for a refund.</p>
+      <p>When a host agrees to a refund and the event is still going ahead, you get the <b>ticket price</b> back. The Ganor fee isn&rsquo;t refundable in that case, except where the law requires.</p>"""),
  ("plans", "RSVP plan payments (hosts)", "receipt", """
       <p>A paid RSVP plan covers one event. If you paid for a plan and haven’t published the event yet, message us and we’ll sort it out. Once the event is published, plan fees aren’t refundable, except where the law requires. If you paid twice for the same plan, we’ll refund the extra payment.</p>"""),
  ("ganor", "When to contact Ganor", "info", """
@@ -350,9 +353,10 @@ page("refunds", "Refund policy", "How refunds work on Ganor: who to contact, wha
       </ul>
       <p>We’ll look into it and, where a refund is owed, make sure it reaches you.</p>"""),
  ("how", "How refunds are paid", "wallet", """
-      <p>Refunds go back to the card or account you paid with, through our payment partner. Banks can take a few working days to show the money in your account.</p>"""),
+      <p>Ticket money goes straight to the host, so <b>the host sends your refund to your bank account</b>. They&rsquo;ll ask you for the account details. When they mark it as refunded, your ticket stops working and we email you. If the money hasn&rsquo;t arrived 3 working days after that email, message us.</p>
+      <p>Refunds from Ganor, such as a plan paid for twice, go back the way you paid.</p>"""),
  ("contact", "Contact", "support", CONTACT),
- ], meta=f"Last updated {UPDATED}")
+ ], meta=f"Last updated {REFUNDS_UPDATED}")
 
 # ---------------- ACCEPTABLE USE ----------------
 page("acceptable-use", "Acceptable use policy", "What you can and can’t host, sell or do on Ganor, how we check, and what happens when the rules are broken.",
